@@ -90,7 +90,15 @@
         return;
       }
       const score = document.querySelectorAll(".picked[data-correct]").length;
-      result.textContent = "You scored " + score + " out of 3!";
+      let comment;
+if (score === 3) {
+  comment = "Excellent! You're a tech star.";
+} else if (score === 2) {
+  comment = "Great job! Almost there.";
+} else {
+  comment = "Good try! Have another go.";
+}
+result.textContent = "You scored " + score + " out of 3. " + comment;;
     }
   </script>
 </body>
