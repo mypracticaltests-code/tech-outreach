@@ -37,6 +37,7 @@
     .question button { display: block; width: 100%; margin: 10px 0; }
     .question button.picked { background: #ffd23f; outline: 4px solid white; }
     #score { font-weight: bold; }
+.question button:disabled { opacity: 0.5; cursor: default; }
   </style>
 </head>
 <body>
@@ -67,6 +68,7 @@
     </div>
     <p><button onclick="showScore()">Submit answers</button></p>
     <p id="score" aria-live="polite"></p>
+    <p><button id="retry" onclick="tryAgain()" hidden>TRY AGAIN</button></p>
   </main>
 
   <script>
@@ -99,7 +101,21 @@ if (score === 3) {
   comment = "Good try! Have another go.";
 }
 result.textContent = "You scored " + score + " out of 3. " + comment;;
+document.getElementById("retry").hidden = score !== 0;
+document.querySelectorAll(".question button").forEach(function (b) {
+  b.disabled = score === 0;
+});
     }
+function tryAgain() {
+document.querySelectorAll(".question button").forEach(function (b) {
+  b.disabled = false;
+});
+  document.querySelectorAll(".picked").forEach(function (b) {
+    b.classList.remove("picked");
+  });
+  document.getElementById("score").textContent = "";
+  document.getElementById("retry").hidden = true;
+}
   </script>
 </body>
 </html>
