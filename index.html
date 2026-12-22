@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Tech Outreach</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background: darkgreen;
+      color: white;
+      font-family: Verdana, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 480px; }
+    h1 { font-size: 2.4rem; color: #ffd23f; }
+    p { font-size: 1.15rem; line-height: 1.6; }
+    button {
+      background: #ff5d8f;
+      color: #1b1035;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { color: #5ef2c2; font-weight: bold; }
+    h2 { margin-top: 40px; color: #ffd23f; }
+    .question button { display: block; width: 100%; margin: 10px 0; }
+    .question button.picked { background: #ffd23f; outline: 4px solid white; }
+    #score { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome, Abomosu Senior High!</h1>
+    <p>Today you will discover how technology works and how you can create with it.</p>
+    <button onclick="showMessage()">Motivate me</button>
+    <p id="message" aria-live="polite"></p>
+
+    <h2>Quick tech quiz</h2>
+    <div class="question">
+      <p>1. Which device connects different networks?</p>
+      <button onclick="pick(this)" data-correct>Router</button>
+      <button onclick="pick(this)">Keyboard</button>
+      <button onclick="pick(this)">Monitor</button>
+    </div>
+    <div class="question">
+      <p>2. What does HTML mainly do?</p>
+      <button onclick="pick(this)">Cools the computer</button>
+      <button onclick="pick(this)" data-correct>Builds a page's structure</button>
+      <button onclick="pick(this)">Charges the battery</button>
+    </div>
+    <div class="question">
+      <p>3. Is a router a layer 2 device or layer 3 device?</p>
+      <button onclick="pick(this)"data-correct>Layer 3</button>
+      <button onclick="pick(this)">Layer 2</button>
+      <button onclick="pick(this)">A long, unique passphrase</button>
+    </div>
+    <p><button onclick="showScore()">Submit answers</button></p>
+    <p id="score" aria-live="polite"></p>
+  </main>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").textContent =
+        "Mr Osepe Yiwa is teaching you today, don't give up yet";
+    }
+    function pick(choice) {
+      choice.parentElement.querySelectorAll("button").forEach(function (b) {
+        b.classList.remove("picked");
+      });
+      choice.classList.add("picked");
+      document.getElementById("score").textContent = "";
+    }
+
+    function showScore() {
+      const answered = document.querySelectorAll(".picked").length;
+      const result = document.getElementById("score");
+      if (answered < 3) {
+        result.textContent = "Please answer all three questions first.";
+        return;
+      }
+      const score = document.querySelectorAll(".picked[data-correct]").length;
+      result.textContent = "You scored " + score + " out of 3!";
+    }
+  </script>
+</body>
+</html>
